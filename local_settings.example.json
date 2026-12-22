@@ -1,6 +1,9 @@
 {
+  "_comment_main": "main.py에서 사용합니다. INPUT은 드론 영상의 유튜브 라이브 링크, OUTPUT은 판정이 표시된 처리본의 전체 RTMP 송출 주소입니다.",
   "DRONE_INPUT_STREAM_URL": "",
   "DRONE_OUTPUT_STREAM_RTMP_URL": "",
+
+  "_comment_capture_dual_youtube": "main_capture_dual_youtube.py에서 사용합니다. RAW는 원본 영상, PROCESSED는 판정이 표시된 처리본입니다. 두 항목에 스트림 키를 포함한 전체 RTMP 송출 주소를 넣으세요.",
   "DRONE_RAW_STREAM_RTMP_URL": "",
   "DRONE_PROCESSED_STREAM_RTMP_URL": ""
 }
