@@ -71,6 +71,7 @@ def run_segmentation(model, frame):
         print(f"[클래스 확인] 검출된 클래스: {detected}")
 
     masks = []
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
     for i, m in enumerate(res.masks.data):
         # 클래스 필터링
         cls_id   = int(res.boxes.cls[i].item())
@@ -85,9 +86,11 @@ def run_segmentation(model, frame):
             interpolation=cv2.INTER_NEAREST,
         ).astype(bool)
         
-        # 마스크 경계에서 2px씩 깎아내는 침식 적용
-        kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)) 
-        mask_resized = cv2.erode(mask_resized.astype(np.uint8), kernel).astype(bool)
+        # 화면 밖도 배경으로 취급해 프레임 경계에 붙은 얇은 돌출이 남지 않게 한다.
+        mask_resized = cv2.erode(
+            mask_resized.astype(np.uint8), kernel,
+            borderType=cv2.BORDER_CONSTANT, borderValue=0,
+        ).astype(bool)
         
         masks.append(mask_resized)
     return masks

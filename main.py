@@ -99,7 +99,7 @@ X264_PRESET            = "veryfast"
 # 유튜브 라이브 화면을 보면서 Enter를 누를 때의 지연 보정값(초)
 REPOSITION_TOGGLE_DELAY_SEC = 0.0
 
-SEG_MODEL_PATH  = "model/best_seg_rev03_FP16.engine"
+SEG_MODEL_PATH  = "model/best_seg_rev04_FP16.engine"
 POSE_MODEL_PATH = "model/best_referee_FP16.engine"
 MAX_WHEELS      = 4
 TEMPORAL_DASH_ENABLED = True  # False: 기존 프레임별 거리 판정

@@ -56,7 +56,7 @@ SHOW_RESTORED_PAINT = False  # 진단용: True일 때만 보강한 점선을 파
 REPOSITION_TOGGLE_DELAY_SEC = 0.0
 
 # 모델 / 추론 설정
-SEG_MODEL_PATH = "model/best_seg_rev03_FP16.engine"
+SEG_MODEL_PATH = "model/best_seg_rev04_FP16.engine"
 POSE_MODEL_PATH = "model/best_referee_FP16.engine"
 MAX_WHEELS = 4
 TEMPORAL_DASH_ENABLED = True  # False: 기존 프레임별 거리 판정

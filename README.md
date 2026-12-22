@@ -65,10 +65,16 @@ python3 -m pip install -r requirements.txt
 
 기본 모델은 별도로 준비해 프로젝트 루트의 `model/`에 배치합니다.
 
-- `model/best_seg_rev03_FP16.engine`: 차선 세그멘테이션
+- `model/best_seg_rev04_FP16.engine`: 차선 세그멘테이션
 - `model/best_referee_FP16.engine`: 바퀴 bbox·접지점 검출
 
 TensorRT 엔진은 실행 장비의 GPU·CUDA·TensorRT 환경과 호환되어야 합니다.
+다른 장비에서는 `model/best_seg_rev04.pt`를 준비하고, 그 장비의 GPU에서 차선 엔진을 만듭니다.
+
+```bash
+yolo export model=model/best_seg_rev04.pt format=engine imgsz=1280 batch=1 half=True device=0 dynamic=False simplify=True nms=False
+mv -n model/best_seg_rev04.engine model/best_seg_rev04_FP16.engine
+```
 
 ## 설정 및 실행
 
@@ -116,7 +122,7 @@ git lfs pull
 
 ## 진단 도구
 
-프로젝트 루트에서 실행합니다. 캡처 확인에는 GUI가 필요하고, 벤치마크에는 `model/best_seg_rev03.pt`, `model/best_referee.pt`도 필요합니다.
+프로젝트 루트에서 실행합니다. 캡처 확인에는 GUI가 필요하고, 벤치마크에는 `model/best_seg_rev04.pt`, `model/best_referee.pt`도 필요합니다.
 
 ```bash
 python3 -m tools.test_capture
