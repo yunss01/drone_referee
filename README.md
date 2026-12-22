@@ -2,8 +2,6 @@
 
 드론 영상에서 차량 바퀴의 접지점과 차선을 검출해 점선 침범과 이탈을 판정하는 시스템입니다. 캡처보드 또는 유튜브 라이브 영상을 입력받아 판정 결과를 표시하고 송출합니다.
 
-**모델 다운로드** · [차선 모델 (best_seg_rev04_FP16.pt)](https://github.com/yunss01/drone_referee/releases/download/models-rev04/best_seg_rev04_FP16.pt) · [바퀴 모델 (best_referee_FP16.pt)](https://github.com/yunss01/drone_referee/releases/download/models-rev04/best_referee_FP16.pt)
-
 ## 활용 사례
 
 ### 대회 및 교육 행사
@@ -65,7 +63,7 @@ Linux, Python 3.10 이상, CUDA 지원 PyTorch·torchvision, TensorRT, FFmpeg(`f
 python3 -m pip install -r requirements.txt
 ```
 
-GitHub Release에서 두 PyTorch 가중치를 내려받아 프로젝트 루트의 `model/`에 넣습니다.
+두 PyTorch 가중치는 [`model/`](model/)에서 Git LFS로 관리합니다. 직접 다운로드하려면 아래 GitHub Release 링크에서 동일한 파일을 받아 `model/`에 넣습니다.
 
 - [best_seg_rev04_FP16.pt](https://github.com/yunss01/drone_referee/releases/download/models-rev04/best_seg_rev04_FP16.pt) — 차선 세그멘테이션
 - [best_referee_FP16.pt](https://github.com/yunss01/drone_referee/releases/download/models-rev04/best_referee_FP16.pt) — 바퀴 bbox·접지점 검출

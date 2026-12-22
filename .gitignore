@@ -28,7 +28,7 @@ install/
 /dataset/*
 !/dataset/편집본/
 /dataset/편집본/*
-/model/
+/model/*
 /특허용 자료들/
 
 # 운영 로그, 임시 스풀, 추론/학습 결과
@@ -64,3 +64,7 @@ result*.png
 
 # 공개 테스트 영상은 Git LFS로 관리
 !/dataset/편집본/*.mp4
+
+# 배포용 가중치는 Git LFS로 관리
+!/model/best_seg_rev04_FP16.pt
+!/model/best_referee_FP16.pt
