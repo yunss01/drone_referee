@@ -63,17 +63,16 @@ Linux, Python 3.10 이상, CUDA 지원 PyTorch·torchvision, TensorRT, FFmpeg(`f
 python3 -m pip install -r requirements.txt
 ```
 
-기본 모델은 별도로 준비해 프로젝트 루트의 `model/`에 배치합니다.
+GitHub Release에서 두 PyTorch 가중치를 내려받아 프로젝트 루트의 `model/`에 넣습니다.
 
-- `model/best_seg_rev04_FP16.engine`: 차선 세그멘테이션
-- `model/best_referee_FP16.engine`: 바퀴 bbox·접지점 검출
+- [best_seg_rev04_FP16.pt](https://github.com/yunss01/drone_referee/releases/download/models-rev04/best_seg_rev04_FP16.pt) — 차선 세그멘테이션
+- [best_referee_FP16.pt](https://github.com/yunss01/drone_referee/releases/download/models-rev04/best_referee_FP16.pt) — 바퀴 bbox·접지점 검출
 
-TensorRT 엔진은 실행 장비의 GPU·CUDA·TensorRT 환경과 호환되어야 합니다.
-다른 장비에서는 `model/best_seg_rev04.pt`를 준비하고, 그 장비의 GPU에서 차선 엔진을 만듭니다.
+프로젝트 루트에서 다음 명령을 실행하면 실행에 필요한 `.engine`이 `model/`에 생성됩니다. TensorRT 엔진은 코드를 실행할 장비의 GPU에서 생성합니다. 아래 명령은 모델을 확인한 Ultralytics `8.4.43` 기준입니다.
 
 ```bash
-yolo export model=model/best_seg_rev04.pt format=engine imgsz=1280 batch=1 half=True device=0 dynamic=False simplify=True nms=False
-mv -n model/best_seg_rev04.engine model/best_seg_rev04_FP16.engine
+yolo export model=model/best_seg_rev04_FP16.pt format=engine imgsz=1280 batch=1 half=True device=0 dynamic=False simplify=True nms=False
+yolo export model=model/best_referee_FP16.pt format=engine imgsz=1280 batch=1 half=True device=0 dynamic=False simplify=True nms=False
 ```
 
 ## 설정 및 실행
@@ -122,7 +121,7 @@ git lfs pull
 
 ## 진단 도구
 
-프로젝트 루트에서 실행합니다. 캡처 확인에는 GUI가 필요하고, 벤치마크에는 `model/best_seg_rev04.pt`, `model/best_referee.pt`도 필요합니다.
+프로젝트 루트에서 실행합니다. 캡처 확인에는 GUI가 필요하며, 벤치마크는 위에서 받은 `.pt`와 변환한 `.engine`을 함께 사용합니다.
 
 ```bash
 python3 -m tools.test_capture

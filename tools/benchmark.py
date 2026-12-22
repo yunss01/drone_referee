@@ -43,8 +43,8 @@ from lane_checker import (
 # ──────────────────────────────────────────────────────────
 #  비교할 모델 경로 설정
 # ──────────────────────────────────────────────────────────
-PT_SEG_PATH   = "model/best_seg_rev04.pt"        # 원본 PT
-PT_POSE_PATH  = "model/best_referee.pt"           # 원본 PT
+PT_SEG_PATH   = "model/best_seg_rev04_FP16.pt"   # 배포 PT
+PT_POSE_PATH  = "model/best_referee_FP16.pt"      # 배포 PT
 
 TRT_SEG_PATH  = "model/best_seg_rev04_FP16.engine"   # TensorRT FP16
 TRT_POSE_PATH = "model/best_referee_FP16.engine"      # TensorRT FP16
